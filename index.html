@@ -30,6 +30,9 @@ form{border:1px solid var(--line);border-radius:10px;padding:18px 18px 6px;backg
 .grp+.grp{border-top:1px solid var(--line);padding-top:16px;margin-top:4px}
 h2{font-size:17px;font-weight:700;letter-spacing:-.005em;color:var(--ink);margin:0 0 12px}
 form h2{font-size:15px;margin-bottom:10px}
+.cd{color:var(--up);font-size:10px;margin-right:6px;position:relative;top:-1px}
+.key{font-size:13px;color:var(--muted);margin:0 0 14px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .row{margin-bottom:14px}
 .row label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
 .row label output{font-weight:700}
@@ -51,7 +54,7 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid 
 .big{font-size:52px;font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--ink)}
 .big small{font-size:20px;font-weight:700}
 .typ{font-size:13px;color:var(--muted);text-align:right;padding-top:6px}
-.tag{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:8px}
+.tag{display:inline-block;white-space:nowrap;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:8px}
 .down{color:var(--down)!important} .up{color:var(--up)!important}
 .empty{grid-column:1/-1;color:var(--muted);font-size:14.5px;padding:10px 0}
 .note{font-size:12.5px;color:var(--muted);margin-top:8px}
@@ -61,7 +64,7 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid 
 .surv .spk{grid-row:span 2;padding-right:20px;align-self:start}
 .spark{display:block;width:100%;height:auto}
 .spark text{fill:var(--muted);font-size:12px;font-family:inherit}
-@media (max-width:620px){.surv .spk{grid-column:1/-1;grid-row:auto;padding:4px 0 14px}}
+@media (max-width:620px){.surv .spk{grid-column:1/-1;grid-row:auto;padding:4px 0 14px}.surv>:nth-child(5),.surv>:nth-child(7){grid-column:2}.surv>:nth-child(6),.surv>:nth-child(8){grid-column:3}}
 footer{margin-top:28px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:12.5px}
 @media (max-width:520px){.tbl{grid-template-columns:minmax(0,1fr) 84px 84px}.big{font-size:40px}}
 </style>
@@ -83,23 +86,24 @@ footer{margin-top:28px;border-top:1px solid var(--line);padding-top:12px;color:v
 
 <div class="layout">
 <form id="f" autocomplete="off">
+  <p class="key"><span class="cd" aria-hidden="true">●</span>Can be changed before transplant</p>
   <div class="grp">
     <h2>Patient</h2>
     <div class="row"><label for="age">Age <output id="ageO"></output></label><input type="range" id="age" min="18" max="77" step="1"></div>
-    <div class="row"><label for="kps">Daily activity</label><select id="kps"><option value="1">Fully active (KPS 90–100)</option><option value="0">Limited (KPS 80 or below)</option></select></div>
+    <div class="row"><label for="kps"><span><span class="cd" aria-hidden="true">●</span>Daily activity<span class="vh"> (can be changed)</span></span></label><select id="kps"><option value="1">Fully active (KPS 90–100)</option><option value="0">Limited (KPS 80 or below)</option></select></div>
   </div>
   <div class="grp">
     <h2>Disease</h2>
     <div class="row"><label for="cyto">Chromosome risk</label><select id="cyto"><option value="2">Good</option><option value="3">Intermediate</option><option value="4">Poor</option><option value="5">Very poor</option></select></div>
     <div class="row"><label for="mk">High-risk chromosome loss</label><select id="mk"><option value="0">No</option><option value="1">Yes</option></select></div>
-    <div class="row"><label for="ds">Disease stage</label><select id="ds"><option value="early">Early</option><option value="advanced">Advanced</option></select></div>
-    <div class="row"><label for="blast">Immature cells in bone marrow <output id="blastO"></output></label><input type="range" id="blast" min="0" max="19" step="1"></div>
+    <div class="row"><label for="ds"><span><span class="cd" aria-hidden="true">●</span>Disease stage<span class="vh"> (can be changed)</span></span></label><select id="ds"><option value="early">Early</option><option value="advanced">Advanced</option></select></div>
+    <div class="row"><label for="blast"><span><span class="cd" aria-hidden="true">●</span>Immature cells in bone marrow<span class="vh"> (can be changed)</span></span> <output id="blastO"></output></label><input type="range" id="blast" min="0" max="19" step="1"></div>
     <div class="row"><label for="plt">Platelet count <output id="pltO"></output></label><input type="range" id="plt" min="5" max="400" step="1"></div>
   </div>
   <div class="grp">
     <h2>Transplant</h2>
-    <div class="row"><label for="donor">Donor</label><select id="donor"><option value="sib">Sibling</option><option value="urd_8of8">Unrelated, full match</option><option value="urd_7of8">Unrelated, 1 mismatch</option><option value="urd_le6of8">Unrelated, 2+ mismatches</option><option value="cord">Cord blood</option></select></div>
-    <div class="row"><label for="cond">Chemotherapy before transplant</label><select id="cond"><option value="mac">Strong</option><option value="ric">Reduced</option><option value="nst">Mild</option></select></div>
+    <div class="row"><label for="donor"><span><span class="cd" aria-hidden="true">●</span>Donor<span class="vh"> (can be changed)</span></span></label><select id="donor"><option value="sib">Sibling</option><option value="urd_8of8">Unrelated, full match</option><option value="urd_7of8">Unrelated, 1 mismatch</option><option value="urd_le6of8">Unrelated, 2+ mismatches</option><option value="cord">Cord blood</option></select></div>
+    <div class="row"><label for="cond"><span><span class="cd" aria-hidden="true">●</span>Chemotherapy before transplant<span class="vh"> (can be changed)</span></span></label><select id="cond"><option value="mac">Strong</option><option value="ric">Reduced</option><option value="nst">Mild</option></select></div>
   </div>
 </form>
 
@@ -108,8 +112,8 @@ footer{margin-top:28px;border-top:1px solid var(--line);padding-top:12px;color:v
   <section>
     <h2>Predicted survival</h2>
     <div class="tbl surv">
-      <div class="hd first">Over 5 years</div><div class="hd">1 year</div><div class="hd">2 years</div>
-      <div class="c spk"><svg class="spark" id="spark" viewBox="0 0 400 170" role="img" aria-label="Predicted survival curve over 5 years, this patient compared with a typical patient"></svg></div><div class="c n"><span class="big" id="s12"></span></div><div class="c n"><span class="big" id="s24"></span></div>
+      <div class="hd first">Over 2 years</div><div class="hd">1 year</div><div class="hd">2 years</div>
+      <div class="c spk"><svg class="spark" id="spark" viewBox="0 0 400 170" role="img" aria-label="Predicted survival curve over 2 years, this patient compared with a typical patient"></svg></div><div class="c n"><span class="big" id="s12"></span></div><div class="c n"><span class="big" id="s24"></span></div>
       <div class="typ" id="t12"></div><div class="typ" id="t24"></div>
     </div>
   </section>
@@ -155,15 +159,15 @@ function surv(x){ let a=0,b=0; for(const t of F.trees){ const r=t[5][leaf(t,x)];
 const pct = v => Math.round(v*100);
 function curve(x){ const s=new Float64Array(G.length); for(const t of F.trees){ const r=t[5][leaf(t,x)]; for(let k=0;k<G.length;k++) s[k]+=r[k]; } for(let k=0;k<G.length;k++) s[k]/=NT; return s; }
 function drawSpark(c, ct){
-  const W=400,H=170,L=42,R=80,T=10,B=26, xs=t=>L+(t/60)*(W-L-R), ys=v=>T+(1-v)*(H-T-B);
+  const W=400,H=170,L=42,R=80,T=10,B=26, xs=t=>L+(t/24)*(W-L-R), ys=v=>T+(1-v)*(H-T-B);
   let s="";
   for(const v of [0,.5,1]) s+=`<line x1="${L}" x2="${W-R}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)"/><text x="${L-6}" y="${ys(v)+4}" text-anchor="end">${v*100}%</text>`;
-  for(const t of [0,12,24,36,48,60]) s+=`<text x="${xs(t)}" y="${H-8}" text-anchor="middle">${t===0?"0":t/12+" yr"}</text>`;
-  const path=a=>Array.from(a).map((v,i)=>`${i?"L":"M"}${xs(G[i]).toFixed(1)},${ys(v).toFixed(1)}`).join("");
+  for(const [t,lab] of [[0,"0"],[6,"6 mo"],[12,"1 yr"],[18,"18 mo"],[24,"2 yr"]]) s+=`<text x="${xs(t)}" y="${H-8}" text-anchor="middle">${lab}</text>`;
+  const path=a=>Array.from(a).slice(0,I24+1).map((v,i)=>`${i?"L":"M"}${xs(G[i]).toFixed(1)},${ys(v).toFixed(1)}`).join("");
   s+=`<path d="${path(ct)}" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
   s+=`<path d="${path(c)}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
   for(const i of [I12,I24]) s+=`<circle cx="${xs(G[i])}" cy="${ys(c[i])}" r="4" fill="var(--ink)"/>`;
-  const y1=ys(c[G.length-1]), y2=ys(ct[G.length-1]), gap=Math.abs(y1-y2)<14?(y1<y2?1:-1)*(14-Math.abs(y1-y2))/2:0;
+  const y1=ys(c[I24]), y2=ys(ct[I24]), gap=Math.abs(y1-y2)<14?(y1<y2?1:-1)*(14-Math.abs(y1-y2))/2:0;
   s+=`<text x="${W-R+6}" y="${y1+4-gap}" style="fill:var(--ink);font-weight:700">This patient</text>`;
   s+=`<text x="${W-R+6}" y="${y2+4+gap}">Typical</text>`;
   document.getElementById("spark").innerHTML=s;
@@ -216,7 +220,7 @@ function render(){
   let h = head("", "1 year", "2 years");
   if(!low.length) h += `<div class="empty">Nothing lowers survival much compared with a typical patient.</div>`;
   low.forEach((o,k)=>{ const last = k===low.length-1 ? " last" : ""; const bigA = Math.abs(o.a) >= Math.abs(o.b);
-    h += `<div class="c${last}">${factorName(o.g)}${CAN.has(o.g)?'<span class="tag">can be changed</span>':""}</div>
+    h += `<div class="c${last}">${CAN.has(o.g)?'<span class="cd" aria-hidden="true">●</span>':""}${factorName(o.g)}${CAN.has(o.g)?'<span class="vh"> (can be changed)</span>':""}</div>
           <div class="c n${last}${bigA?" b":""}${o.a<0?" down":""}">${fmt(o.a)}</div><div class="c n${last}${!bigA?" b":""}${o.b<0?" down":""}">${fmt(o.b)}</div>`; });
   document.getElementById("low").innerHTML = h;
 
